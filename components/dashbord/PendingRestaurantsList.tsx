@@ -20,7 +20,7 @@ export function PendingRestaurantsList({ restaurants }: PendingRestaurantsListPr
         </h3>
         {restaurants.length > 0 && (
           <Link
-            href="/restaurant/pending"
+            href="/restaurants/pending"
             className="text-[10px] sm:text-xs font-medium text-orange-600 hover:text-orange-700 transition-colors flex items-center gap-0.5 sm:gap-1"
           >
             <span className="hidden xs:inline">View all</span>

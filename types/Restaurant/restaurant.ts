@@ -114,29 +114,22 @@ error:null
 
 
 
-
-  // food state
-  // pendingFoods: Food[];
-
   foodLoading: boolean;
   foodError: string | null;
 
   foodActionLoadingIds: Record<string, boolean>;
   foodActionError: string | null;
 
-  // functions
-  // fetchPendingRestaurants: () => Promise<void>;
-  // fetchApprovedRestaurants: () => Promise<void>;
 
-  // updateRestaurantStatus: (
-  //   id: string,
-  //   status: "approved" | "rejected",
-  //   reason?: string,
-  // ) => Promise<void>;
-
-  // fetchPendingFoods: () => Promise<void>;
 
   approveFood: (
     foodId: string,
   ) => Promise<void>;
+}
+
+
+export interface RestaurantListProps {
+  restaurants: Restaurant[];
+  actionLoadingIds: Record<string, boolean> | null;
+  onViewDetails: (id: string) => void;
 }

@@ -31,4 +31,7 @@ export interface AdminAuthState {
   ) => Promise<void>;
 
   logoutAdmin: () => void;
+   // true until the initial cookie check on page load has run once —
+  // used to avoid a flash of "logged out" UI on refresh
+  hydrated: boolean;
 }

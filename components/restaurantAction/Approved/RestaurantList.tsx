@@ -1,21 +1,21 @@
 "use client";
 
 import React, { useState } from 'react';
+import {Restaurant,RestaurantListProps} from "@/types/Restaurant/restaurant"
+// interface Restaurant {
+//   _id: string;
+//   restaurantName: string;
+//   ownerName: string;
+//   email: string;
+//   status: 'approved' | 'rejected' | 'pending' | 'review';
+//   outletType?: string;
+// }
 
-interface Restaurant {
-  _id: string;
-  restaurantName: string;
-  ownerName: string;
-  email: string;
-  status: 'approved' | 'rejected' | 'pending' | 'review';
-  outletType?: string;
-}
-
-interface RestaurantListProps {
-  restaurants: Restaurant[];
-  actionLoadingIds: Record<string, boolean> | null;
-  onViewDetails: (id: string) => void;
-}
+// interface RestaurantListProps {
+//   restaurants: Restaurant[];
+//   actionLoadingIds: Record<string, boolean> | null;
+//   onViewDetails: (id: string) => void;
+// }
 
 const RestaurantList: React.FC<RestaurantListProps> = ({
   restaurants,
