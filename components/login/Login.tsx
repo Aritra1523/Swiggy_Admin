@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
                 <Utensils className="h-10 w-10 text-white" />
               </div>
               <h1 className="mt-3 text-3xl font-bold text-white tracking-tight flex items-center justify-center gap-2">
-                <span>Swiggy</span>
+                <span>Hungrly</span>
                 <span className="text-amber-200">Admin</span>
               </h1>
               <p className="mt-1 text-orange-100 text-sm font-medium flex items-center justify-center gap-2">
@@ -100,15 +100,15 @@ export default function AdminLoginPage() {
                     <Mail className="h-5 w-5 text-gray-400" />
                   </div>
                   <input
-  {...register("email")}
-  type="email"
-  placeholder="admin@restaurant.com"
-  className={`w-full pl-10 pr-4 py-2.5 border-2 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all text-orange-700 ${
-    errors.email
-      ? "border-red-500 focus:ring-red-500"
-      : "border-gray-200 hover:border-orange-300"
-  }`}
-/>
+                    {...register("email")}
+                    type="email"
+                    placeholder="admin@restaurant.com"
+                    className={`w-full pl-10 pr-4 py-2.5 border-2 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all text-orange-700 ${
+                      errors.email
+                        ? "border-red-500 focus:ring-red-500"
+                        : "border-gray-200 hover:border-orange-300"
+                    }`}
+                  />
                 </div>
                 {errors.email && (
                   <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1.5">
@@ -217,7 +217,7 @@ export default function AdminLoginPage() {
 
         {/* Footer */}
         <p className="mt-6 text-center text-xs text-gray-400 flex items-center justify-center gap-2">
-          <span>🍔</span>© 2026 Swiggy. All rights reserved.
+          <span>🍔</span>© 2026 Hungrly. All rights reserved.
           <span>🍕</span>
         </p>
       </div>

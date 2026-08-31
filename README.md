@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛠️ Swiggy Admin Panel
 
-## Getting Started
+A modern **Admin Dashboard** for a full-stack food delivery application, built with **Next.js, TypeScript, Tailwind CSS, Zustand, Axios, and Yup**.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+* 🔐 Admin authentication
+* 📊 Admin dashboard
+* 🏪 View pending restaurant applications
+* ✅ Approve/reject restaurant applications
+* 🍽️ Manage approved restaurants
+* 📦 Manage restaurant-related data
+* 🔔 User-friendly notifications
+* 📱 Responsive admin interface
+
+## 🛠️ Tech Stack
+
+* **Next.js 16**
+* **React 19**
+* **TypeScript**
+* **Tailwind CSS**
+* **Zustand** — State management
+* **Axios** — API requests
+* **Yup + React Hook Form** — Form validation
+* **SweetAlert2** — Notifications
+* **Lucide React / React Icons** — Icons
+
+## 🏗️ Architecture
+
+```text
+Admin Panel
+     ↓
+Next.js + React
+     ↓
+Zustand
+     ↓
+Axios
+     ↓
+Node.js + Express Backend
+     ↓
+MongoDB
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+git clone https://github.com/Aritra1523/Swiggy_Admin.git
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+cd Swiggy_Admin
 
-## Learn More
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Admin Panel runs at:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+http://localhost:3000
+```
 
-## Deploy on Vercel
+## 🔐 Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Create a `.env.local` file:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
+
+For production, replace it with your deployed backend URL.
+
+## 🔗 Related Projects
+
+### 👤 User & Restaurant Frontend
+
+https://github.com/Aritra1523/Swiggy_Frontend
+
+### ⚙️ Backend
+
+https://github.com/NILL-DATTA/Swiggy_Node_Js
+
+## 👨‍💻 Author
+
+**Aritra Das**
+
+GitHub: https://github.com/Aritra1523
+
+> This project is created for learning and portfolio purposes and is not affiliated with Swiggy.

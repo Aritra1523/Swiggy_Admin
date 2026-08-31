@@ -392,7 +392,7 @@ export default function DashboardPage() {
             label="Pending Restaurants"
             value={pendingRestaurants.length}
             loading={pendingLoading}
-            href="/restaurant/pending"
+            href="/restaurants/pending"
             icon={Clock}
             color="bg-orange-500"
           />
@@ -400,7 +400,7 @@ export default function DashboardPage() {
             label="Approved Restaurants"
             value={approvedRestaurants.length}
             loading={approvedLoading}
-            href="/restaurant/approved"
+            href="/restaurants/approved"
             icon={CheckCircle}
             color="bg-green-500"
           />

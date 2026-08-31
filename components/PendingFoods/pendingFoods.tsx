@@ -978,21 +978,20 @@
 //   );
 // }
 
-
 "use client";
 
 import usePendingFoods from "@/customHooks/foodAction/usePendingFoods";
 import { useAdminStore } from "@/store/Store";
 import Swal from "sweetalert2";
 import { useState, useMemo } from "react";
-import { 
-  FiRefreshCw, 
-  FiClock, 
-  FiFilter, 
+import {
+  FiRefreshCw,
+  FiClock,
+  FiFilter,
   FiSearch,
   FiGrid,
   FiList,
-  FiXCircle
+  FiXCircle,
 } from "react-icons/fi";
 import { MobileCardSkeleton, TableSkeleton } from "./Skeletons";
 import { EmptyState } from "./EmptyState";
@@ -1001,7 +1000,6 @@ import { DetailsModal } from "./DetailsModal";
 import { MobileView } from "./MobileView";
 
 // Components
-
 
 export default function PendingFoodsPage() {
   const { foods, loading, error, refetch } = usePendingFoods();
@@ -1051,7 +1049,7 @@ export default function PendingFoodsPage() {
   // Handlers
   const handleApprove = async (foodId: string) => {
     try {
-      await approveFood(foodId);
+      await approveFood(foodId, "approved");
       await Swal.fire({
         icon: "success",
         title: "Food Approved",
@@ -1082,6 +1080,8 @@ export default function PendingFoodsPage() {
 
     if (result.isConfirmed) {
       try {
+        await approveFood(foodId, "rejected", "Food rejected by admin");
+
         await Swal.fire({
           icon: "success",
           title: "Food Rejected",
@@ -1200,7 +1200,9 @@ export default function PendingFoodsPage() {
             </button>
 
             <button
-              onClick={() => setViewMode(viewMode === "table" ? "grid" : "table")}
+              onClick={() =>
+                setViewMode(viewMode === "table" ? "grid" : "table")
+              }
               className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs shadow-sm transition-colors hover:bg-gray-50 md:hidden sm:px-3 sm:py-2"
             >
               {viewMode === "table" ? (

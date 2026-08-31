@@ -37,7 +37,7 @@ const StatsCards: React.FC<StatsCardsProps> = ({ total, approved, pending }) => 
         </div>
       </div>
       
-      <div className="rounded-lg bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+      {/* <div className="rounded-lg bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-gray-500">Pending Review</p>
@@ -49,7 +49,7 @@ const StatsCards: React.FC<StatsCardsProps> = ({ total, approved, pending }) => 
             </svg>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

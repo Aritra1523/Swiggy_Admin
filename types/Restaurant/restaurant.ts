@@ -101,18 +101,16 @@ export interface AdminStore {
   // new: tracks which restaurant _ids currently have an approve/reject request in flight
   actionLoadingIds: Record<string, boolean>;
   actionError: string | null;
-loading: boolean;
-error:null
- admin: null,
- 
+  loading: boolean;
+  error: null;
+  admin: null;
+
   // new
   updateRestaurantStatus: (
     id: string,
-    status: "approved" | "rejected",
+    status: "approved" | "rejected" |"suspended",
     reason?: string,
   ) => Promise<void>;
-
-
 
   foodLoading: boolean;
   foodError: string | null;
@@ -120,16 +118,31 @@ error:null
   foodActionLoadingIds: Record<string, boolean>;
   foodActionError: string | null;
 
-
-
-  approveFood: (
-    foodId: string,
-  ) => Promise<void>;
-}
-
+approveFood: (
+  foodId: string,
+  status: "approved" | "rejected" | "suspended",
+  rejectedReason?: string
+) => Promise<any>;}
 
 export interface RestaurantListProps {
   restaurants: Restaurant[];
   actionLoadingIds: Record<string, boolean> | null;
   onViewDetails: (id: string) => void;
+}
+
+export interface StatusOption {
+  value: string;
+  label: string;
+  icon: React.ReactNode;
+  color?: string;
+}
+
+export interface FilterSectionProps {
+  searchTerm: string;
+  setSearchTerm: (value: string) => void;
+  filterStatus: string;
+  setFilterStatus: (value: string) => void;
+  statusOptions: StatusOption[];
+  onRefresh: () => void;
+  loading?: boolean;
 }

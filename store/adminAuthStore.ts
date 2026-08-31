@@ -101,36 +101,28 @@ export const useAdminAuthStore = create<AdminAuthState>((set) => ({
       error: null,
     });
   },
-  // =====================================
-    // HYDRATE FROM COOKIES (on page load)
-    // =====================================
- 
-    hydrate: () => {
- 
-      const token = getCookie("token");
-      const adminCookie = getCookie("admin");
- 
-      if (token && adminCookie) {
- 
-        try {
- 
-          const admin = JSON.parse(adminCookie as string);
- 
-          set({
-            admin,
-            accessToken: token as string,
-            hydrated: true,
-          });
- 
-          return;
- 
-        } catch {
-          // malformed cookie — fall through to logged-out state
-        }
- 
+  // HYDRATE FROM COOKIES (on page load)
+
+  hydrate: () => {
+    const token = getCookie("token");
+    const adminCookie = getCookie("admin");
+
+    if (token && adminCookie) {
+      try {
+        const admin = JSON.parse(adminCookie as string);
+
+        set({
+          admin,
+          accessToken: token as string,
+          hydrated: true,
+        });
+
+        return;
+      } catch {
+        // malformed cookie — fall through to logged-out state
       }
- 
-      set({ hydrated: true });
- 
-    },
+    }
+
+    set({ hydrated: true });
+  },
 }));

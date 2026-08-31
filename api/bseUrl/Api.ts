@@ -39,7 +39,6 @@ AxiosInstance.interceptors.response.use(
 
       const refreshToken = getCookie("refresh-token");
 
-
       try {
         const response = await axios.post(`${BaseURL}/refresh-token`, {
           refreshToken,

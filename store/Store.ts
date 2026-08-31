@@ -96,10 +96,10 @@ export const useAdminStore = create<AdminStore>((set, get) => ({
     }
   },
 
-//update Restaurant(Approved or Reject)
+  //update Restaurant(Approved or Reject)
   updateRestaurantStatus: async (
     id: string,
-    status: "approved" | "rejected",
+    status: "approved" | "rejected" | "suspended",
     reason?: string,
   ) => {
     // Start loading for this particular restaurant
@@ -201,46 +201,62 @@ export const useAdminStore = create<AdminStore>((set, get) => ({
     }
   },
 
-
   //Approve Food
-  approveFood: async (foodId: string) => {
+
+ approveFood: async (
+  foodId: string,
+  status: "approved" | "rejected" | "suspended",
+  rejectedReason?: string
+) => {
+  set((state) => ({
+    foodActionLoadingIds: {
+      ...state.foodActionLoadingIds,
+      [foodId]: true,
+    },
+    foodActionError: null,
+  }));
+
+  try {
+    const response = await axiosInstance.patch(
+      endpoints.updateFoodStatus(foodId),
+      {
+        status,
+        rejectedReason,
+      }
+    );
+
+    console.log("Response:", response.data);
+
+    // Remove from pending foods
     set((state) => ({
-      foodActionLoadingIds: {
-        ...state.foodActionLoadingIds,
-        [foodId]: true,
-      },
-      foodActionError: null,
+      pendingFoods: state.pendingFoods.filter(
+        (food) => food._id !== foodId
+      ),
     }));
 
-    try {
-      const response = await axiosInstance.patch(endpoints.approveFood(foodId));
+    return response.data;
+  } catch (error: any) {
+    const message =
+      error.response?.data?.message ||
+      "Failed to update food status";
 
-      // console.log("Food approved:", response.data);
+    set({
+      foodActionError: message,
+    });
 
-      // Remove approved food from pending list
-      set((state) => ({
-        pendingFoods: state.pendingFoods.filter((food) => food._id !== foodId),
-      }));
-    } catch (error: any) {
-      const message = error.response?.data?.message || "Failed to approve food";
+    throw error;
+  } finally {
+    set((state) => {
+      const next = {
+        ...state.foodActionLoadingIds,
+      };
 
-      set({
-        foodActionError: message,
-      });
+      delete next[foodId];
 
-      throw error;
-    } finally {
-      set((state) => {
-        const next = {
-          ...state.foodActionLoadingIds,
-        };
-
-        delete next[foodId];
-
-        return {
-          foodActionLoadingIds: next,
-        };
-      });
-    }
-  },
+      return {
+        foodActionLoadingIds: next,
+      };
+    });
+  }
+},
 }));
