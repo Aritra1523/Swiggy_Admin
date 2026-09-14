@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import useApprovedRestaurants from "@/customHooks/restaruntAction/useApprovedRestaurants";
-import { useAdminStore } from "@/store/Store";
+import { useAdminStore } from "@/store/restaurant";
 import { Restaurant } from "@/types/Restaurant/restaurant";
 import StatsCards from "./StatsCards";
 import FilterSection from "./FilterSection";
@@ -77,7 +77,7 @@ export default function ApprovedRestaurantsPage() {
   // Stats
   const total = restaurants.length;
   const approved = restaurants.filter((r) => r.status === "approved").length;
-  const pending = restaurants.filter((r) => r.status === "pending" || r.status === "review").length;
+  const pending = restaurants.filter((r) => r.status === "review_pending").length;
 
   if (error) {
     return (
@@ -109,7 +109,7 @@ export default function ApprovedRestaurantsPage() {
         </div>
 
         {/* Stats Cards */}
-        <StatsCards total={total} approved={approved} pending={pending} loading={loading} />
+        <StatsCards total={total} approved={approved} pending={pending} />
 
         {/* Search and Filter */}
         <FilterSection

@@ -1,21 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {FilterSectionProps} from "@/types/Restaurant/restaurant"
-// interface StatusOption {
-//   value: string;
-//   label: string;
-//   icon: React.ReactNode;
-//   color?: string;
-// }
 
-// interface FilterSectionProps {
-//   searchTerm: string;
-//   setSearchTerm: (value: string) => void;
-//   filterStatus: string;
-//   setFilterStatus: (value: string) => void;
-//   statusOptions: StatusOption[];
-//   onRefresh: () => void;
-//   loading?: boolean;
-// }
 
 const FilterSection: React.FC<FilterSectionProps> = ({
   searchTerm,

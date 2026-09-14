@@ -1,6 +1,6 @@
 "use client";
 
-import { useAdminStore } from "@/store/Store";
+import { useAdminStore } from "@/store/restaurant";
 import { useEffect } from "react";
 
 const usePendingRestaurants = () => {

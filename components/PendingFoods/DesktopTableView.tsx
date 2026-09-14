@@ -5,21 +5,8 @@ import {
   FiChevronLeft, 
   FiChevronRight 
 } from "react-icons/fi";
+import {DesktopTableViewProps} from "@/types/Food/food"
 
-interface DesktopTableViewProps {
-  foods: any[];
-  onViewDetails: (food: any) => void;
-  onApprove: (foodId: string) => void;
-  onReject: (foodId: string) => void;
-  loadingIds: Record<string, boolean>;
-  startIndex: number;
-  endIndex: number;
-  totalItems: number;
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  itemsPerPage: number;
-}
 
 export function DesktopTableView({
   foods,

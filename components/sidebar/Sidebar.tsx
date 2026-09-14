@@ -26,6 +26,16 @@ const menuItems = [
     href: "/restaurants/pendingFoods",
     icon: "🍴",
   },
+  {
+    name: "Pending Delivery Partners",
+    href: "/deliverypartners/pending",
+    icon: "🛵",
+  },
+  {
+    name: "Approved Delivery Partners",
+    href: "/deliverypartners/approved",
+    icon: "✅",
+  },
 ];
 
 export default function AdminSidebar() {

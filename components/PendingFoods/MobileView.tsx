@@ -1,21 +1,6 @@
 import { FiChevronDown, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {MobileViewProps} from "@/types/Food/food"
 
-interface MobileViewProps {
-  foods: any[];
-  viewMode: "table" | "grid";
-  expandedId: string | null;
-  onToggleExpand: (id: string | null) => void;
-  onViewDetails: (food: any) => void;
-  onApprove: (foodId: string) => void;
-  onReject: (foodId: string) => void;
-  loadingIds: Record<string, boolean>;
-  startIndex: number;
-  endIndex: number;
-  totalItems: number;
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-}
 
 export function MobileView({
   foods,

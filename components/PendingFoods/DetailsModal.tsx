@@ -1,12 +1,6 @@
 import { FiXCircle } from "react-icons/fi";
+import {DetailsModalProps} from "@/types/Food/food"
 
-interface DetailsModalProps {
-  food: any;
-  onClose: () => void;
-  onApprove: (foodId: string) => void;
-  onReject: (foodId: string) => void;
-  isLoading: boolean;
-}
 
 export function DetailsModal({
   food,

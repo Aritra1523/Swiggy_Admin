@@ -1,9 +1,11 @@
-import React from 'react'
-import Login from "@/components/login/Login"
+import React from "react";
+import Login from "@/components/login/Login";
 const page = () => {
   return (
-    <div><Login/></div>
-  )
-}
+    <div>
+      <Login />
+    </div>
+  );
+};
 
-export default page
+export default page;

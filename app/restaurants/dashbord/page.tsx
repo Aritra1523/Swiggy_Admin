@@ -1,10 +1,12 @@
-import DashboardPage from '@/components/dashbord/Dasbord'
-import React from 'react'
+import DashboardPage from "@/components/dashbord/Dasbord";
+import React from "react";
 
 const page = () => {
   return (
-    <div><DashboardPage/></div>
-  )
-}
+    <div>
+      <DashboardPage />
+    </div>
+  );
+};
 
-export default page
+export default page;

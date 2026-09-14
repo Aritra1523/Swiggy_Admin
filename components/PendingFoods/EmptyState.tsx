@@ -1,9 +1,5 @@
-interface EmptyStateProps {
-  searchTerm: string;
-  filterCategory: string;
-  onClearFilters: () => void;
-}
 
+import {EmptyStateProps} from "@/types/Food/food"
 export function EmptyState({ searchTerm, filterCategory, onClearFilters }: EmptyStateProps) {
   return (
     <div className="rounded-xl border bg-white p-8 text-center sm:p-12">

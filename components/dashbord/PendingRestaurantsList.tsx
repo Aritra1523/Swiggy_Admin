@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { Store, ChevronRight } from "lucide-react";
 import { EmptyState } from "./EmptyState";
+import {PendingRestaurantsListProps} from "@/types/Restaurant/restaurant"
 
-interface PendingRestaurantsListProps {
-  restaurants: any[];
-}
 
 export function PendingRestaurantsList({ restaurants }: PendingRestaurantsListProps) {
   return (

@@ -1,5 +1,5 @@
 import { Food } from "../Food/food";
-
+import { DeliveryPartner } from "../DeliveryPartner/deliveryPartner";
 export interface OpeningClosingSlot {
   open: string;
   close: string;
@@ -122,7 +122,28 @@ approveFood: (
   foodId: string,
   status: "approved" | "rejected" | "suspended",
   rejectedReason?: string
-) => Promise<any>;}
+) => Promise<any>;
+ // Delivery Partners
+  pendingDeliveryPartners: DeliveryPartner[];
+  approvedDeliveryPartners: DeliveryPartner[];
+
+  pendingDeliveryLoading: boolean;
+  approvedDeliveryLoading: boolean;
+
+  pendingDeliveryError: string | null;
+  approvedDeliveryError: string | null;
+
+  deliveryActionLoadingIds: Record<string, boolean>;
+  deliveryActionError: string | null;
+
+  fetchPendingDeliveryPartners: () => Promise<void>;
+  fetchApprovedDeliveryPartners: () => Promise<void>;
+
+  updateDeliveryPartnerStatus: (
+    id: string,
+    status: "approved" | "rejected",
+    reason?: string,
+  ) => Promise<void>;}
 
 export interface RestaurantListProps {
   restaurants: Restaurant[];
@@ -145,4 +166,33 @@ export interface FilterSectionProps {
   statusOptions: StatusOption[];
   onRefresh: () => void;
   loading?: boolean;
+}
+
+export interface StatsCardsProps {
+  total: number;
+  approved: number;
+  pending: number;
+}
+export interface RestaurantDetailsModalProps {
+  restaurant: Restaurant;
+  onClose: () => void;
+  onApprove: (id: string) => void;
+  onReject: (id: string) => void;
+  isLoading: boolean;
+}
+
+export interface PendingRestaurantsListProps {
+  restaurants: any[];
+}
+
+export interface StatCardProps {
+  label: string;
+  value: number;
+  loading: boolean;
+  href: string;
+  icon: React.ElementType;
+  color: string;
+}
+ export interface PendingFoodsListProps {
+  foods: any[];
 }

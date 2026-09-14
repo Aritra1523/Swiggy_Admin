@@ -1,10 +1,6 @@
 import React from 'react';
+import {StatsCardsProps} from "@/types/Restaurant/restaurant"
 
-interface StatsCardsProps {
-  total: number;
-  approved: number;
-  pending: number;
-}
 
 const StatsCards: React.FC<StatsCardsProps> = ({ total, approved, pending }) => {
   return (

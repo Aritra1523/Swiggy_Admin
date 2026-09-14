@@ -1,13 +1,7 @@
 import { FiXCircle } from "react-icons/fi";
 import { Restaurant } from "@/types/Restaurant/restaurant";
+import {RestaurantDetailsModalProps} from "@/types/Restaurant/restaurant"
 
-interface RestaurantDetailsModalProps {
-  restaurant: Restaurant;
-  onClose: () => void;
-  onApprove: (id: string) => void;
-  onReject: (id: string) => void;
-  isLoading: boolean;
-}
 
 export function RestaurantDetailsModal({
   restaurant,

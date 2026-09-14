@@ -1,14 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import {StatCardProps} from "@/types/Restaurant/restaurant"
 
-interface StatCardProps {
-  label: string;
-  value: number;
-  loading: boolean;
-  href: string;
-  icon: React.ElementType;
-  color: string;
-}
 
 export function StatCard({
   label,
